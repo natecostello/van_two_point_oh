@@ -1,14 +1,21 @@
 name: Dispatch On Push
-# dispatch on push
-on: push
+# Start the greenstello.com rebuild (agreenstello_site's "Gatsby Publish"
+# workflow) after each push to main, which is the branch the site reads.
+#
+# WEB_REPO_ACCESS must be a fine-grained personal access token limited to
+# natecostello/agreenstello_site with only "Actions: Read and write", so
+# the only thing it can do is start a run of that repo's workflows.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
 
 jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Repository Dispatch
-        uses: peter-evans/repository-dispatch@v1.1.3
-        with:
-          token: ${{ secrets.WEB_REPO_ACCESS }}
-          repository: natecostello/agreenstello_site
-          event-type: content-push
+      - name: Start the site rebuild
+        env:
+          GH_TOKEN: ${{ secrets.WEB_REPO_ACCESS }}
+        run: gh workflow run "Gatsby Publish" --repo natecostello/agreenstello_site --ref develop
