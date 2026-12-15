@@ -28,6 +28,8 @@ A primary goal was to make it so that when new content is pushed (uploaded) to t
 
 Unlike a lot of GitHub/Gatsby based sites we separate our content repo from the website repo, which makes the above goal a bit more complicated to set up.
 
+> **Update 2026-12-15:** this setup has changed. The web repo now publishes with GitHub's own Pages actions and needs no stored token. The content repo starts the rebuild with `gh workflow run` (no third-party action), only on pushes to `main`, using a fine-grained token limited to the web repo with only *Actions: Read and write*. Do not create a token with full `repo` access. See `.github/workflows/repository-dispatch-on-push.yml` in this repo.
+
 First, we have to set up a [GitHub Personal Access Token](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token) with `repo` access.  We need to provide that token as a [secret](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) to both the content-repo and the web-repo.
 
 Next, we set up the content-repo to send a repository-dispatch to the web-repo whenever it has new stuff pushed to it.  We do this by creating a YAML file in the content-repo `.github/workflows/repository-dispatch-on-push.yml`.
