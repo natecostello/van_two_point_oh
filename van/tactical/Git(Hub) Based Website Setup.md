@@ -35,6 +35,8 @@ Note, to update the local web_repo you need to add an option to the command to p
 
 ### Implementation
 
+> **Update 2026-12-15:** this setup has changed. The web repo now publishes with GitHub's own Pages actions and needs no stored token. The content repo starts the rebuild with `gh workflow run` (no third-party action), only on pushes to `main`, using a fine-grained token limited to the web repo with only *Actions: Read and write*. Do not create a token with full `repo` access. See `.github/workflows/repository-dispatch-on-push.yml` in this repo.
+
 To add the required Action to content_repo:
 
 * Add the following file: **content_repo**/.github/workflows/send_repository_dispatch.yml
